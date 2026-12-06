@@ -1,4 +1,6 @@
-// Placeholder Home for Milestone 1 (shell + tokens check). Real Home lands in Milestone 4.
+import Link from "next/link";
+
+// Placeholder Home. The real Home (resume, streak, last session) lands in Milestone 4.
 export default function HomePage() {
   return (
     <section className="flex flex-col gap-6 rounded-card-xl border border-border bg-surface p-12">
@@ -15,13 +17,12 @@ export default function HomePage() {
         your next prompt. Three rounds per word, five words per session.
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
-        <button
-          type="button"
-          disabled
-          className="inline-flex h-15 items-center gap-2.5 rounded-btn-lg bg-accent px-8 font-display text-xl font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-60"
+        <Link
+          href="/practice"
+          className="inline-flex h-15 items-center gap-2.5 rounded-btn-lg bg-accent px-8 font-display text-xl font-bold text-on-accent no-underline transition-colors hover:bg-accent-hover"
         >
           Start session <span aria-hidden="true">→</span>
-        </button>
+        </Link>
       </div>
     </section>
   );
