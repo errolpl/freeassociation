@@ -5,6 +5,7 @@ import {
   abandonInProgressSessions,
   getInProgressSession,
   getSession,
+  listCompletedSessions,
   nextSessionNumber,
   recentSeedWords,
   saveSession,
@@ -117,5 +118,16 @@ describe("recentSeedWords", () => {
     s.chains[0].rerolls = ["napkin"];
     await saveSession(db, s);
     expect(await recentSeedWords(db, NOW)).toEqual(new Set(["orbit"]));
+  });
+});
+
+describe("listCompletedSessions", () => {
+  it("returns only completed sessions, newest first", async () => {
+    await saveSession(db, session("old", { startedAt: NOW - 2 * DAY }));
+    await saveSession(db, session("new", { startedAt: NOW }));
+    await saveSession(db, session("mid", { startedAt: NOW - DAY }));
+    await saveSession(db, session("ab", { status: "abandoned", startedAt: NOW + 1 }));
+    await saveSession(db, session("ip", { status: "in_progress", startedAt: NOW + 2 }));
+    expect((await listCompletedSessions(db)).map((s) => s.id)).toEqual(["new", "mid", "old"]);
   });
 });

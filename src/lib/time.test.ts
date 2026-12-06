@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatOffset, formatSeconds, formatStopwatch, offsetGaps } from "./time";
+import {
+  formatClock,
+  formatOffset,
+  formatSeconds,
+  formatSecondsBare,
+  formatStopwatch,
+  offsetGaps,
+} from "./time";
 
 describe("formatStopwatch", () => {
   it.each([
@@ -29,5 +36,21 @@ describe("offsetGaps", () => {
   it("turns offsets from round start into gaps between submits", () => {
     expect(offsetGaps([2100, 4700, 7400])).toEqual([2100, 2600, 2700]);
     expect(offsetGaps([])).toEqual([]);
+  });
+});
+
+describe("formatClock / formatSecondsBare", () => {
+  it.each([
+    [0, "0:00"],
+    [124_500, "2:04"],
+    [59_999, "0:59"],
+    [3_725_000, "62:05"],
+  ])("formatClock(%d) = %s", (ms, expected) => {
+    expect(formatClock(ms)).toBe(expected);
+  });
+
+  it("formats bare seconds", () => {
+    expect(formatSecondsBare(8000)).toBe("8.0");
+    expect(formatSecondsBare(7149)).toBe("7.1");
   });
 });

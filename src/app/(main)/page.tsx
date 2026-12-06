@@ -1,8 +1,10 @@
 import { HomeActions } from "@/components/home/HomeActions";
+import { LastSession } from "@/components/home/LastSession";
 
-// Streak, avg/set and last-session tiles arrive with the stats lib (Milestone 6).
+// Streak and avg/set tiles arrive with the stats page (Milestone 6).
 export default function HomePage() {
   return (
+    <>
     <section className="flex flex-col gap-6 rounded-card-xl border border-border bg-surface p-12">
       <span className="font-mono text-[13px] tracking-[0.12em] text-accent-2">
         DAILY DRILL · 5 WORDS · 45 ASSOCIATIONS
@@ -18,5 +20,7 @@ export default function HomePage() {
       </p>
       <HomeActions />
     </section>
+    <LastSession />
+    </>
   );
 }

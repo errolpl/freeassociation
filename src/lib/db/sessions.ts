@@ -44,3 +44,8 @@ export async function recentSeedWords(
   for (const s of sessions) for (const chain of s.chains) words.add(chain.seedWord);
   return words;
 }
+
+/** Completed sessions, newest first. */
+export async function listCompletedSessions(db: AppDB): Promise<Session[]> {
+  return db.sessions.where("status").equals("completed").reverse().sortBy("startedAt");
+}

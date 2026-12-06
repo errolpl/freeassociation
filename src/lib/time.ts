@@ -22,6 +22,17 @@ export function formatOffset(ms: number): string {
   return `+${formatSeconds(ms)}`;
 }
 
+/** Clock-style total: 124_500 → "2:04", 3_725_000 → "62:05". Floors to the second. */
+export function formatClock(ms: number): string {
+  const total = Math.floor(Math.max(0, ms) / 1000);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/** Bare seconds with one decimal: 6200 → "6.2". */
+export function formatSecondsBare(ms: number): string {
+  return (tenths(ms) / 10).toFixed(1);
+}
+
 /** Gaps between consecutive submits, from offsets measured from round start. */
 export function offsetGaps(offsetsMs: readonly number[]): number[] {
   return offsetsMs.map((ms, i) => ms - (i === 0 ? 0 : offsetsMs[i - 1]));

@@ -9,8 +9,13 @@ import {
   recentSeedWords,
   saveSession,
 } from "@/lib/db/sessions";
-import { CHAINS_PER_SESSION, MIN_SPARES, WORDS_PER_FETCH } from "@/lib/session/constants";
-import { initialPracticeState, practiceReducer } from "@/lib/session/reducer";
+import {
+  ASSOCIATIONS_PER_ROUND,
+  CHAINS_PER_SESSION,
+  MIN_SPARES,
+  WORDS_PER_FETCH,
+} from "@/lib/session/constants";
+import { initialPracticeState, normalizeAssociation, practiceReducer } from "@/lib/session/reducer";
 import {
   canReroll,
   currentChain,
@@ -24,7 +29,7 @@ import { gatherFreshWords } from "@/lib/words/fresh";
 import { AssociationInputs } from "./AssociationInputs";
 import { ChainPanel } from "./ChainPanel";
 import { PracticeHeader } from "./PracticeHeader";
-import { PromptCard } from "./PromptCard";
+import { PromptCard, type FlyFrom } from "./PromptCard";
 import { SessionStrip } from "./SessionStrip";
 
 /** Pause on a finished chain before the next word appears. */
@@ -38,6 +43,8 @@ export function PracticeScreen() {
   const [attempt, setAttempt] = useState(0);
   /** Seeds used in the last 30 days: never offered as new seeds. */
   const recentSeedsRef = useRef<ReadonlySet<string>>(new Set());
+  /** Where the 3rd association was typed, for the fly-into-prompt transition. */
+  const flyFromRef = useRef<FlyFrom | null>(null);
 
   const session = state.session;
 
@@ -152,6 +159,16 @@ export function PracticeScreen() {
 
   function submit() {
     if (!draft.trim()) return;
+    if (round.associations.length === ASSOCIATIONS_PER_ROUND - 1) {
+      const input = document.getElementById(`association-${ASSOCIATIONS_PER_ROUND}`);
+      if (input) {
+        flyFromRef.current = {
+          word: normalizeAssociation(draft),
+          rect: input.getBoundingClientRect(),
+          fontSize: parseFloat(getComputedStyle(input).fontSize),
+        };
+      }
+    }
     dispatch({ type: "SUBMIT", text: draft, now: Date.now() });
     setDraft("");
   }
@@ -193,6 +210,7 @@ export function PracticeScreen() {
             seedWord={chain.seedWord}
             roundIndex={round.index}
             chainDone={awaitingNext}
+            flyFromRef={flyFromRef}
           />
 
           <AssociationInputs
