@@ -307,3 +307,22 @@ describe("purity", () => {
     expect(before).toEqual(snapshot);
   });
 });
+
+describe("RESUME", () => {
+  it("restores a saved session exactly and continues from it", () => {
+    const saved = s(run(start(), submit("dinner", T0 + 1000), submit("candlelight", T0 + 2000)));
+    const st = practiceReducer(initialPracticeState, { type: "RESUME", session: saved });
+    expect(st.session).toBe(saved);
+    expect(st.spareSource).toBe("wordnik");
+    const next = practiceReducer(st, submit("wax", T0 + 3000));
+    expect(currentChain(s(next))?.rounds[1]?.prompt).toBe("wax");
+  });
+
+  it("takes the spare source from the last chain", () => {
+    const saved = s(start());
+    saved.chains[0].wordSource = "fallback";
+    expect(practiceReducer(initialPracticeState, { type: "RESUME", session: saved }).spareSource).toBe(
+      "fallback",
+    );
+  });
+});

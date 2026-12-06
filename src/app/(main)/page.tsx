@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { HomeActions } from "@/components/home/HomeActions";
 
-// Placeholder Home. The real Home (resume, streak, last session) lands in Milestone 4.
+// Streak, avg/set and last-session tiles arrive with the stats lib (Milestone 6).
 export default function HomePage() {
   return (
     <section className="flex flex-col gap-6 rounded-card-xl border border-border bg-surface p-12">
@@ -16,14 +16,7 @@ export default function HomePage() {
         Get a random word. Fire off three associations. The last one becomes
         your next prompt. Three rounds per word, five words per session.
       </p>
-      <div className="mt-2 flex flex-wrap gap-3">
-        <Link
-          href="/practice"
-          className="inline-flex h-15 items-center gap-2.5 rounded-btn-lg bg-accent px-8 font-display text-xl font-bold text-on-accent no-underline transition-colors hover:bg-accent-hover"
-        >
-          Start session <span aria-hidden="true">→</span>
-        </Link>
-      </div>
+      <HomeActions />
     </section>
   );
 }

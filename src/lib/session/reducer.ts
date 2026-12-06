@@ -32,6 +32,7 @@ export const initialPracticeState: PracticeState = {
 /** Impure inputs (time, ids) arrive on the action so the reducer stays pure. */
 export type PracticeAction =
   | { type: "START"; words: string[]; source: WordSource; id: string; number: number; now: number }
+  | { type: "RESUME"; session: Session }
   | { type: "SUBMIT"; text: string; now: number }
   | { type: "BACK" }
   | { type: "REROLL"; now: number }
@@ -82,6 +83,12 @@ export function practiceReducer(state: PracticeState, action: PracticeAction): P
         spareWords: spares,
       },
     };
+  }
+
+  if (action.type === "RESUME") {
+    // Spares were fetched alongside the latest seed, so assume the same source.
+    const spareSource = action.session.chains.at(-1)?.wordSource ?? state.spareSource;
+    return { session: action.session, spareSource };
   }
 
   const session = state.session;

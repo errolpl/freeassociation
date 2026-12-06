@@ -1,8 +1,15 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useReducer, useState } from "react";
-import { MIN_SPARES, WORDS_PER_FETCH } from "@/lib/session/constants";
+import { useEffect, useReducer, useRef, useState } from "react";
+import { db } from "@/lib/db";
+import {
+  getInProgressSession,
+  nextSessionNumber,
+  recentSeedWords,
+  saveSession,
+} from "@/lib/db/sessions";
+import { CHAINS_PER_SESSION, MIN_SPARES, WORDS_PER_FETCH } from "@/lib/session/constants";
 import { initialPracticeState, practiceReducer } from "@/lib/session/reducer";
 import {
   canReroll,
@@ -13,6 +20,7 @@ import {
   isSessionComplete,
 } from "@/lib/session/selectors";
 import { fetchWords } from "@/lib/words/client";
+import { gatherFreshWords } from "@/lib/words/fresh";
 import { AssociationInputs } from "./AssociationInputs";
 import { ChainPanel } from "./ChainPanel";
 import { PracticeHeader } from "./PracticeHeader";
@@ -28,36 +36,61 @@ export function PracticeScreen() {
   const [draft, setDraft] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  /** Seeds used in the last 30 days: never offered as new seeds. */
+  const recentSeedsRef = useRef<ReadonlySet<string>>(new Set());
 
   const session = state.session;
 
-  // Start: fetch words, then START. Session lives in memory until Milestone 4.
+  // Load: resume the in-progress session if there is one, else start a new
+  // one (skipping seeds used in the last 30 days).
   useEffect(() => {
     const controller = new AbortController();
-    fetchWords(WORDS_PER_FETCH, controller.signal)
-      .then(({ words, source }) => {
-        dispatch({
-          type: "START",
-          words,
-          source,
-          id: crypto.randomUUID(),
-          number: 1,
-          now: Date.now(),
-        });
-      })
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        setLoadError(err instanceof Error ? err.message : "Couldn't load words");
-      });
+    const cancelled = () => controller.signal.aborted;
+
+    (async () => {
+      const recent = await recentSeedWords(db, Date.now());
+      if (cancelled()) return;
+      recentSeedsRef.current = recent;
+
+      const existing = await getInProgressSession(db);
+      if (cancelled()) return;
+      if (existing) {
+        dispatch({ type: "RESUME", session: existing });
+        return;
+      }
+
+      const [number, { words, source }] = await Promise.all([
+        nextSessionNumber(db),
+        gatherFreshWords(() => fetchWords(WORDS_PER_FETCH, controller.signal), recent, {
+          target: WORDS_PER_FETCH,
+          minimum: CHAINS_PER_SESSION,
+        }),
+      ]);
+      if (cancelled()) return;
+      dispatch({ type: "START", words, source, id: crypto.randomUUID(), number, now: Date.now() });
+    })().catch((err: unknown) => {
+      if (cancelled()) return;
+      setLoadError(err instanceof Error ? err.message : "Couldn't load words");
+    });
+
     return () => controller.abort();
   }, [attempt]);
+
+  // Autosave: every action produces a new session object; write it through.
+  useEffect(() => {
+    if (!session) return;
+    saveSession(db, session).catch((err: unknown) => console.error("[autosave] failed", err));
+  }, [session]);
 
   // Keep a couple of spare words around for re-rolls and the next chains.
   const sparesLow = session?.status === "in_progress" && session.spareWords.length < MIN_SPARES;
   useEffect(() => {
     if (!sparesLow) return;
     const controller = new AbortController();
-    fetchWords(WORDS_PER_FETCH, controller.signal)
+    gatherFreshWords(() => fetchWords(WORDS_PER_FETCH, controller.signal), recentSeedsRef.current, {
+      target: WORDS_PER_FETCH,
+      minimum: MIN_SPARES,
+    })
       .then(({ words, source }) => dispatch({ type: "ADD_SPARES", words, source }))
       .catch(() => {
         /* Retried next time spares are needed; NEXT_CHAIN waits for them. */
@@ -135,8 +168,10 @@ export function PracticeScreen() {
     setDraft("");
   }
 
-  function endSession() {
-    if (!window.confirm("End this session? Your progress on it won't be saved.")) return;
+  async function endSession() {
+    if (!session || !window.confirm("End this session? It will be marked as abandoned.")) return;
+    // Save before navigating away so the abandon can't be lost with the unmount.
+    await saveSession(db, { ...session, status: "abandoned" });
     dispatch({ type: "ABANDON" });
     router.push("/");
   }
