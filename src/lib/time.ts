@@ -28,6 +28,11 @@ export function formatClock(ms: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
+/** Signed change in seconds with a true minus: −1900 → "−1.9s", 400 → "+0.4s". */
+export function formatDelta(ms: number): string {
+  return `${ms < 0 ? "\u2212" : "+"}${formatSeconds(Math.abs(ms))}`;
+}
+
 /** Bare seconds with one decimal: 6200 → "6.2". */
 export function formatSecondsBare(ms: number): string {
   return (tenths(ms) / 10).toFixed(1);

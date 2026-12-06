@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatClock,
+  formatDelta,
   formatOffset,
   formatSeconds,
   formatSecondsBare,
@@ -52,5 +53,12 @@ describe("formatClock / formatSecondsBare", () => {
   it("formats bare seconds", () => {
     expect(formatSecondsBare(8000)).toBe("8.0");
     expect(formatSecondsBare(7149)).toBe("7.1");
+  });
+});
+
+describe("formatDelta", () => {
+  it("signs with a true minus for faster and plus for slower", () => {
+    expect(formatDelta(-1900)).toBe("\u22121.9s");
+    expect(formatDelta(400)).toBe("+0.4s");
   });
 });
