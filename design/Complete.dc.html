@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session complete</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A10}
+a{color:#C6F432}a:hover{color:#E2FF8A}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #0A0A10; color: #F4F4F8; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 24px 32px 48px">
+<div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Home.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: #F4F4F8; text-decoration: none">FREE<span style="color: {{accent}}">/</span>ASSOC</a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9A9AB0; letter-spacing: 0.08em">WORD 5 / 5 · DONE</span>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: {{accent2}}">SESSION #24 · FRI DEC 4</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 80px; line-height: 1; letter-spacing: -0.04em">Chain <span style="color: {{accent}}">complete.</span></h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="background: #14141D; border: 1px solid #262636; border-radius: 16px; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 0.1em; color: #9A9AB0">TOTAL</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px">2:04</span></div>
+<div style="background: #14141D; border: 1px solid #262636; border-radius: 16px; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 0.1em; color: #9A9AB0">AVG / SET</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px">8.3s</span></div>
+<div style="background: #14141D; border: 1px solid {{accent}}; border-radius: 16px; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">FASTEST SET · NEW BEST</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px">4.1s</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{chains}}" as="c" hint-placeholder-count="5">
+<div style="background: #14141D; border: 1px solid #262636; border-radius: 18px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-family: 'Space Grotesk', sans-serif">
+<span style="width: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7C7C94">0{{c.n}}</span>
+<strong style="min-width: 110px; font-size: 22px; color: #F4F4F8">{{c.seed}}</strong>
+<span style="color: #7C7C94">→</span>
+<span style="font-size: 15px; color: #C4C4D4">{{c.r1}} <strong style="color: #F4F4F8">{{c.l1}}</strong></span>
+<span style="color: #7C7C94">→</span>
+<span style="font-size: 15px; color: #C4C4D4">{{c.r2}} <strong style="color: #F4F4F8">{{c.l2}}</strong></span>
+<span style="color: #7C7C94">→</span>
+<span style="font-size: 15px; color: #C4C4D4">{{c.r3}} <strong style="padding: 2px 10px; border-radius: 999px; background: {{accent}}; color: #0A0A10">{{c.l3}}</strong></span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9A9AB0">{{c.t}}</span>
+</div>
+</sc-for>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Main.dc.html" style="height: 56px; padding: 0 28px; display: inline-flex; align-items: center; border-radius: 14px; background: {{accent}}; color: #0A0A10; text-decoration: none; font: 700 18px 'Space Grotesk', sans-serif">New session →</a>
+<a href="Home.dc.html" style="height: 56px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 14px; border: 1px solid #33334A; color: #F4F4F8; text-decoration: none; font: 500 16px Inter, sans-serif">Back home</a>
+<a href="History.dc.html" style="height: 56px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 14px; color: #C4C4D4; text-decoration: none; font: 500 16px Inter, sans-serif">See in history</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C6F432","options":["#C6F432","#FF7A59","#4DE1FF","#FFD23F"]},"accent2":{"editor":"color","default":"#A98CFF"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#C6F432',
+      accent2: this.props.accent2 ?? '#A98CFF',
+      chains: [
+        { n: 1, seed: 'napkin', r1: 'dinner · candlelight ·', l1: 'wax', r2: 'surfboard · crayon drawings ·', l2: 'museum', r3: 'dinosaur · quiet ·', l3: 'echo', t: '6.2 · 8.0 · 7.1s' },
+        { n: 2, seed: 'orbit', r1: 'satellite · gravity ·', l1: 'moon', r2: 'werewolf · cheese ·', l2: 'tide', r3: 'beach day · sunscreen ·', l3: 'sandcastle', t: '9.4 · 7.7 · 6.8s' },
+        { n: 3, seed: 'jealous', r1: 'ex · envy ·', l1: 'green', r2: 'grass · go signal ·', l2: 'lime', r3: 'tequila · salt ·', l3: 'margarita', t: '11.2 · 5.9 · 4.1s' },
+        { n: 4, seed: 'whisper', r1: 'library · ASMR ·', l1: 'secret', r2: 'surprise party · gossip ·', l2: 'diary', r3: 'teenager · key ·', l3: 'lock', t: '8.5 · 9.9 · 7.3s' },
+        { n: 5, seed: 'harvest', r1: 'tractor · autumn ·', l1: 'pumpkin', r2: 'jack-o-lantern · spice ·', l2: 'pie', r3: 'Thanksgiving · apron ·', l3: 'grandma', t: '10.1 · 8.6 · 12.3s' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

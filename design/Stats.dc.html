@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A10}
+a{color:#C6F432}a:hover{color:#E2FF8A}
+</style>
+</helmet>
+<div style="min-height: 860px; background: #0A0A10; color: #F4F4F8; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 24px 32px 48px">
+<div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Home.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: #F4F4F8; text-decoration: none">FREE<span style="color: {{accent}}">/</span>ASSOC</a>
+<nav style="display: flex; gap: 8px">
+<a href="History.dc.html" style="height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 10px; color: #C4C4D4; text-decoration: none; font-weight: 500">History</a>
+<a href="Stats.dc.html" style="height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 10px; background: #1C1C28; color: #F4F4F8; text-decoration: none; font-weight: 500">Stats</a>
+</nav>
+</header>
+
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.03em">Stats</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #14141D; border: 1px solid #262636; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; letter-spacing: 0.12em; color: #9A9AB0">{{k.label}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 40px; line-height: 1.1">{{k.value}}</span>
+<span style="font-size: 13px; color: {{k.noteColor}}">{{k.note}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section style="flex: 999 1 560px; min-width: 0; background: #14141D; border: 1px solid #262636; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Seconds per set · last 14 sessions</h2>
+<span style="font-size: 13px; color: #9A9AB0">lower is faster</span>
+</div>
+<div role="img" aria-label="Bar chart: average seconds per set falling from about 13 to 8 over the last 14 sessions" style="height: 220px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid #33334A">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="14">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9AB0">{{b.v}}</span>
+<div style="width: 100%; max-width: 40px; border-radius: 6px 6px 0 0; height: {{b.h}}; background: {{b.color}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7C7C94"><span>#11</span><span>#24 (today)</span></div>
+</section>
+
+<section style="flex: 1 1 320px; min-width: 0; background: #14141D; border: 1px solid #262636; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Avg by round</h2>
+<sc-for list="{{rounds}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #C4C4D4">{{r.label}}</span><span style="font-family: 'JetBrains Mono', monospace">{{r.v}}</span></div>
+<div style="height: 10px; border-radius: 5px; background: #262636"><div style="height: 10px; border-radius: 5px; width: {{r.w}}; background: {{accent2}}"></div></div>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; color: #9A9AB0; line-height: 1.5">Round 1 is slowest: the random seed word is the hardest jump. Rounds 2–3 build on your own words.</p>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C6F432","options":["#C6F432","#FF7A59","#4DE1FF","#FFD23F"]},"accent2":{"editor":"color","default":"#A98CFF"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#C6F432';
+    const vals = [13.1, 12.4, 12.8, 11.6, 11.9, 10.8, 10.2, 10.6, 9.7, 9.9, 9.1, 8.8, 9.0, 8.3];
+    const bars = vals.map((v, i) => ({ v: v.toFixed(1), h: Math.round(v / 14 * 180) + 'px', color: i === vals.length - 1 ? accent : '#3A3A52' }));
+    return {
+      accent,
+      accent2: this.props.accent2 ?? '#A98CFF',
+      bars,
+      kpis: [
+        { label: 'SESSIONS', value: '24', note: '1,080 associations', noteColor: '#9A9AB0' },
+        { label: 'CURRENT STREAK', value: '6 days', note: 'Best: 11 days', noteColor: '#9A9AB0' },
+        { label: 'AVG / SET', value: '8.3s', note: '−1.9s vs last week', noteColor: accent },
+        { label: 'FASTEST SET', value: '4.1s', note: 'lime → tequila · salt · margarita', noteColor: '#9A9AB0' }
+      ],
+      rounds: [
+        { label: 'Round 1 · from seed word', v: '10.9s', w: '100%' },
+        { label: 'Round 2', v: '7.6s', w: '70%' },
+        { label: 'Round 3', v: '6.4s', w: '59%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A10}
+a{color:#C6F432}a:hover{color:#E2FF8A}
+input::placeholder{color:#7C7C94}
+</style>
+</helmet>
+<div style="min-height: 860px; background: #0A0A10; color: #F4F4F8; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 24px 32px 48px">
+<div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Home.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: #F4F4F8; text-decoration: none">FREE<span style="color: {{accent}}">/</span>ASSOC</a>
+<nav style="display: flex; gap: 8px">
+<a href="History.dc.html" style="height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 10px; background: #1C1C28; color: #F4F4F8; text-decoration: none; font-weight: 500">History</a>
+<a href="Stats.dc.html" style="height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 10px; color: #C4C4D4; text-decoration: none; font-weight: 500">Stats</a>
+</nav>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.03em">History</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; background: #14141D; border: 1px solid #262636; width: 280px; max-width: 100%; box-sizing: border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9AB0" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input placeholder="Search any word in your chains" aria-label="Search history" style="flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #F4F4F8; font: 400 14px Inter, sans-serif">
+</label>
+<button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #33334A; background: transparent; color: #F4F4F8; font: 500 14px Inter, sans-serif">Export backup</button>
+<button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #33334A; background: transparent; color: #C4C4D4; font: 500 14px Inter, sans-serif">Import</button>
+</div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #14141D; border: 1px solid {{accent2}}; border-radius: 20px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent2}}">#24 · TODAY 11:04 PM</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #C4C4D4">napkin · orbit · jealous · whisper · harvest</span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #F4F4F8">2:04</span>
+<span aria-hidden="true" style="color: #9A9AB0">▴</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px">
+<sc-for list="{{chains}}" as="c" hint-placeholder-count="5">
+<div style="background: #1C1C28; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-family: 'Space Grotesk', sans-serif">
+<strong style="font-size: 18px">{{c.seed}}</strong>
+<span style="font-size: 13px; color: #9A9AB0; line-height: 1.5">↓ {{c.a}}<br>↓ {{c.b}}<br>↓</span>
+<span style="align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: {{accent}}; color: #0A0A10; font-weight: 700; font-size: 14px">{{c.end}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-for list="{{sessions}}" as="s" hint-placeholder-count="5">
+<div style="background: #14141D; border: 1px solid #262636; border-radius: 16px; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="width: 190px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9A9AB0">{{s.when}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #C4C4D4">{{s.words}}</span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #F4F4F8">{{s.time}}</span>
+<span aria-hidden="true" style="color: #7C7C94">▾</span>
+</div>
+</sc-for>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C6F432","options":["#C6F432","#FF7A59","#4DE1FF","#FFD23F"]},"accent2":{"editor":"color","default":"#A98CFF"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#C6F432',
+      accent2: this.props.accent2 ?? '#A98CFF',
+      chains: [
+        { seed: 'napkin', a: 'wax', b: 'museum', end: 'echo' },
+        { seed: 'orbit', a: 'moon', b: 'tide', end: 'sandcastle' },
+        { seed: 'jealous', a: 'green', b: 'lime', end: 'margarita' },
+        { seed: 'whisper', a: 'secret', b: 'diary', end: 'lock' },
+        { seed: 'harvest', a: 'pumpkin', b: 'pie', end: 'grandma' }
+      ],
+      sessions: [
+        { when: '#23 · THU DEC 3', words: 'velvet · thunder · borrow · nostalgic · ladder', time: '2:31' },
+        { when: '#22 · WED DEC 2', words: 'compass · melt · stubborn · lantern · applause', time: '2:47' },
+        { when: '#21 · TUE DEC 1', words: 'quarry · giggle · ferry · anxious · velcro', time: '3:02' },
+        { when: '#20 · MON NOV 30', words: 'glacier · knit · bargain · proud · saxophone', time: '2:55' },
+        { when: '#19 · SAT NOV 28', words: 'canopy · sprint · rust · lonely · waffle', time: '3:18' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
